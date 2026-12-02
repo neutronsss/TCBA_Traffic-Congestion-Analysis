@@ -2,7 +2,7 @@
 	"name": "Trigger_Mingguan_Traffic",
 	"properties": {
 		"annotations": [],
-		"runtimeState": "Started",
+		"runtimeState": "Stopped",
 		"pipelines": [
 			{
 				"pipelineReference": {
