@@ -6,7 +6,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "pl_ingest_tomtom_6hours",
+					"referenceName": "pl_ingest_tomtom_daily",
 					"type": "PipelineReference"
 				}
 			}

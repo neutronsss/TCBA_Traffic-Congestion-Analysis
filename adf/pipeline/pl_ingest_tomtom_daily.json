@@ -1,9 +1,9 @@
 {
-	"name": "pl_ingest_tomtom_6hours",
+	"name": "pl_ingest_tomtom_daily",
 	"properties": {
 		"activities": [
 			{
-				"name": "Run_Bronze_to_Silver",
+				"name": "Run_Bronze_to_Gold",
 				"description": "",
 				"type": "SynapseNotebook",
 				"dependsOn": [],
