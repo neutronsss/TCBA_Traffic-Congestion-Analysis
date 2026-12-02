@@ -51,7 +51,7 @@
 				]
 			},
 			{
-				"name": "Run_Bronze_to_Gold",
+				"name": "Run_Bronze_to_Silver",
 				"description": "",
 				"type": "SynapseNotebook",
 				"dependsOn": [
@@ -102,7 +102,7 @@
 				"type": "WebActivity",
 				"dependsOn": [
 					{
-						"activity": "Run_Bronze_to_Gold",
+						"activity": "Run_Bronze_to_Silver",
 						"dependencyConditions": [
 							"Succeeded"
 						]
