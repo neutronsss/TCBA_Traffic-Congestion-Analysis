@@ -1,0 +1,17 @@
+{
+	"name": "SQL script 2",
+	"properties": {
+		"content": {
+			"query": "USE synapseprojek;\nGO\nCREATE USER [sp-streamlit-part5] FROM EXTERNAL PROVIDER;\nALTER ROLE db_datareader ADD MEMBER [sp-streamlit-part5];\nGO\nGRANT REFERENCES ON DATABASE SCOPED CREDENTIAL::syn_asprak_identity TO [sp-streamlit-part5];",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "synapseprojek",
+				"poolName": "Built-in"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}
