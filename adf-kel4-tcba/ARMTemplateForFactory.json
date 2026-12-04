@@ -388,6 +388,66 @@
 							"referenceName": "AzureSynapseArtifacts1",
 							"type": "LinkedServiceReference"
 						}
+					},
+					{
+						"name": "Get_Telegram_Token",
+						"type": "WebActivity",
+						"dependsOn": [
+							{
+								"activity": "Run_Bronze_to_Gold",
+								"dependencyConditions": [
+									"Failed"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": true,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "GET",
+							"headers": {},
+							"url": "https://mlkelompok4tcb3310860804.vault.azure.net/secrets/telegram-bot-token?api-version=7.4",
+							"authentication": {
+								"type": "MSI",
+								"resource": "https://vault.azure.net"
+							}
+						}
+					},
+					{
+						"name": "Notify_Telegram_Failed",
+						"type": "WebActivity",
+						"dependsOn": [
+							{
+								"activity": "Get_Telegram_Token",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": true
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "POST",
+							"headers": {
+								"Content-Type": "application/json"
+							},
+							"url": "https://api.telegram.org/bot@{activity('Get_Telegram_Token').output.value}/sendMessage",
+							"body": {
+								"value": "{\n  \"chat_id\": \" 5965992656\",\n  \"text\": \"Pipeline @{pipeline().Pipeline} GAGAL | RunId: @{pipeline().RunId} | Error: @{take(replace(replace(replace(activity('Run_Bronze_to_Gold').error.message, '\"', ''''), decodeUriComponent('%0A'), ' '), decodeUriComponent('%0D'), ' '), 500)}\"\n}",
+								"type": "Expression"
+							}
+						}
 					}
 				],
 				"policy": {
