@@ -232,7 +232,7 @@
 							},
 							"url": "https://api.telegram.org/bot@{activity('Get_Telegram_Token').output.value}/sendMessage",
 							"body": {
-								"value": "{\n  \"chat_id\": \" 5965992656\",\n  \"text\": \"Pipeline @{pipeline().Pipeline} GAGAL | RunId: @{pipeline().RunId} | Error: @{take(replace(replace(replace(activity('Run_Bronze_to_Gold').error.message, '\"', ''''), decodeUriComponent('%0A'), ' '), decodeUriComponent('%0D'), ' '), 500)}\"\n}",
+								"value": "{\n  \"chat_id\": \"5965992656\",\n  \"text\": \"Pipeline @{pipeline().Pipeline} GAGAL | RunId: @{pipeline().RunId} | Error: @{take(replace(replace(replace(activity('Run_Bronze_to_Gold').error.message, '\"', ''''), decodeUriComponent('%0A'), ' '), decodeUriComponent('%0D'), ' '), 500)}\"\n}",
 								"type": "Expression"
 							}
 						}
