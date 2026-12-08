@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   ci-validation:
@@ -66,3 +67,24 @@ jobs:
             --destination-path scripts/ \
             --source ./notebook \
             --overwrite
+
+      - name: Kirim Notifikasi Telegram
+        if: always()
+        env:
+          SECRET_TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          TOKEN="$SECRET_TG_TOKEN"
+          if [ -z "$TOKEN" ]; then
+            TOKEN=$(az keyvault secret show --vault-name mlkelompok4tcb3310860804 --name telegram-bot-token --query value -o tsv 2>/dev/null || true)
+          fi
+          CHAT_ID="${TG_CHAT_ID:-5965992656}"
+          if [ -z "$TOKEN" ]; then
+            echo "Telegram token tidak tersedia di GitHub Secrets maupun Key Vault; skip notifikasi."
+            exit 0
+          fi
+          STATUS="${{ job.status }}"
+          MSG="TCBA CI/CD [$STATUS] | Repo: ${{ github.repository }} | Branch: ${{ github.ref_name }} | Actor: ${{ github.actor }} | Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          curl -sS -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            -d "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=${MSG}" > /dev/null
