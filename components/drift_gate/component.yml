@@ -1,0 +1,48 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: drift_gate
+version: 4
+type: command
+code: .
+environment: azureml:traffic-drift-env:1
+command: >-
+  python drift_gate.py
+  --raw_data ${{inputs.raw_data}}
+  --drift_report ${{outputs.drift_report}}
+  --current_week ${{inputs.current_week}}
+  --reference_weeks ${{inputs.reference_weeks}}
+  --alpha ${{inputs.alpha}}
+  --min_effect_size ${{inputs.min_effect_size}}
+  --feature_share_threshold ${{inputs.feature_share_threshold}}
+  --target_effect_size ${{inputs.target_effect_size}}
+  --dry_run ${{inputs.dry_run}}
+  --force_retrain ${{inputs.force_retrain}}
+inputs:
+  raw_data:
+    type: uri_folder
+  current_week:
+    type: string
+    default: latest
+  reference_weeks:
+    type: integer
+    default: 4
+  alpha:
+    type: number
+    default: 0.01
+  min_effect_size:
+    type: number
+    default: 0.03
+  feature_share_threshold:
+    type: number
+    default: 0.375
+  target_effect_size:
+    type: number
+    default: 0.03
+  dry_run:
+    type: boolean
+    default: false
+  force_retrain:
+    type: boolean
+    default: false
+outputs:
+  drift_report:
+    type: uri_folder

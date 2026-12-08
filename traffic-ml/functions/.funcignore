@@ -1,0 +1,12 @@
+.git/
+.gitignore
+.vscode/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyc
+local.settings.json
+.funcignore
+README.md

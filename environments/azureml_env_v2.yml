@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+name: traffic-ml-env
+version: 2
+description: Lean environment for traffic ML retraining pipeline
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+conda_file: ./conda-pipeline.yml
+tags:
+  project: traffic-ml
+  purpose: retraining
+  team: kelompok4

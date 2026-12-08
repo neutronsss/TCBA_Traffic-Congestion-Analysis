@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/environment.schema.json
+name: traffic-drift-env
+version: 1
+description: Drift gate environment with SciPy and the Azure ML SDK for nested job submission
+image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+conda_file: ./conda-drift.yml
+tags:
+  project: traffic-ml
+  purpose: drift-detection
+  team: kelompok4

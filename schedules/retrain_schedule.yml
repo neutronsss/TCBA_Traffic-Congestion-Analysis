@@ -1,0 +1,16 @@
+$schema: https://azuremlschemas.azureedge.net/latest/schedule.schema.json
+# Superseded by schedules/drift_gate_schedule.yml. The setup script disables
+# this schedule so retraining only runs when the chi-square gate detects drift.
+name: traffic-retrain-weekly
+display_name: Traffic Retraining Weekly
+description: Weekly retraining for traffic ML models
+
+trigger:
+  type: cron
+  expression: "0 0 * * 0"
+  time_zone: "SE Asia Standard Time"
+
+create_job:
+  type: pipeline
+  job: ../pipelines/retrain_pipeline.yml
+  experiment_name: traffic-ml-retraining
