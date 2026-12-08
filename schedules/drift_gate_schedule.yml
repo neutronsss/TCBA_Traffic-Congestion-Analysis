@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/schedule.schema.json
+name: traffic-drift-gate-weekly
+display_name: Traffic Drift Gate Weekly
+description: >-
+  Runs the chi-square drift check every Monday at 08:00 WIB. The gate submits
+  the retraining pipeline only when drift is detected.
+
+trigger:
+  type: cron
+  expression: "0 8 * * 1"
+  time_zone: "SE Asia Standard Time"
+
+create_job:
+  type: pipeline
+  job: ../pipelines/drift_gate.yml
+  experiment_name: traffic-ml-drift-gate
+  inputs:
+    current_week: latest
+    dry_run: false
+    force_retrain: false
+  tags:
+    schedule: traffic-drift-gate-weekly
+    project: traffic-ml

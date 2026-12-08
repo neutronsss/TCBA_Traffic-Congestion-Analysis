@@ -1,0 +1,15 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+identity:
+  type: managed
+experiment_name: traffic-ml-smoke
+display_name: traffic-ml-smoke
+compute: azureml:cpu-cluster
+environment: azureml:traffic-ml-env:2
+code: ../components/smoke
+command: python smoke.py --raw_data ${{inputs.raw_data}}
+inputs:
+  raw_data:
+    type: uri_folder
+    path: azureml://datastores/gold_traffic_ds/paths/gold/tomtom/traffic_features/
+    mode: ro_mount

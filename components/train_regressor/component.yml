@@ -1,0 +1,17 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: train_regressor
+version: 1
+type: command
+code: .
+environment: azureml:traffic-ml-env:2
+command: >-
+  python train.py --prepared_data ${{inputs.prepared_data}} --model_output ${{outputs.model_output}} --retrain_round ${{inputs.retrain_round}}
+inputs:
+  prepared_data:
+    type: uri_folder
+  retrain_round:
+    type: integer
+    default: 1
+outputs:
+  model_output:
+    type: uri_folder

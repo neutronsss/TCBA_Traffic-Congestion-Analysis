@@ -219,3 +219,18 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 *.parquet
+
+# Large dataset (>100MB GitHub limit)
+traffic-ml/data/
+
+# Local MLflow artifacts & DB
+mlruns/
+mlflow.db
+
+# Azure Functions local packages & secrets
+traffic-ml/functions/.python_packages/
+traffic-ml/functions/local.settings.json
+
+# OS files
+.DS_Store
+Thumbs.db

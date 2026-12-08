@@ -1,0 +1,14 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: prep_data
+version: 1
+type: command
+code: .
+environment: azureml:traffic-ml-env:2
+command: >-
+  python prep.py --raw_data ${{inputs.raw_data}} --prepared_data ${{outputs.prepared_data}}
+inputs:
+  raw_data:
+    type: uri_folder
+outputs:
+  prepared_data:
+    type: uri_folder

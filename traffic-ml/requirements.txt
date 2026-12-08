@@ -1,0 +1,7 @@
+
+azure-functions
+numpy
+pandas
+scikit-learn
+xgboost
+joblib

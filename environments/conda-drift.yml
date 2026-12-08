@@ -1,0 +1,14 @@
+name: traffic-drift-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.5.5
+      - pandas==3.1.1
+      - pyarrow
+      - deltalake
+      - scipy
+      - azure-ai-ml==1.35.2
+      - azure-identity==1.27.0

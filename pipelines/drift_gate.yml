@@ -1,0 +1,28 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: traffic-drift-gate
+experiment_name: traffic-ml-drift-gate
+inputs:
+  raw_data:
+    type: uri_folder
+    path: azureml://datastores/gold_traffic_ds/paths/gold/tomtom/traffic_features/
+    mode: ro_mount
+  current_week: latest
+  dry_run: false
+  force_retrain: false
+outputs:
+  drift_report:
+    type: uri_folder
+jobs:
+  drift_gate:
+    component: ../components/drift_gate/component.yml
+    compute: azureml:cpu-cluster
+    identity:
+      type: user_identity
+    inputs:
+      raw_data: ${{parent.inputs.raw_data}}
+      current_week: ${{parent.inputs.current_week}}
+      dry_run: ${{parent.inputs.dry_run}}
+      force_retrain: ${{parent.inputs.force_retrain}}
+    outputs:
+      drift_report: ${{parent.outputs.drift_report}}
